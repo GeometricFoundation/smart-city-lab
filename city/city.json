@@ -12,6 +12,8 @@
   "flash_ped_wait": 10,
   "local_offset_error": 30,
   "late_clock_seconds": 20,
+  "lost_green_seconds": 16,
+  "restart_seconds": 6,
   "duration": 5400,
   "warmup": 900,
   "nodes": [
