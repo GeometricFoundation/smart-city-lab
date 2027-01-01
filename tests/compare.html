@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Comparing the two simulators</title>
+<p id="out">Running...</p>
+<script src="../web/data.js"></script>
+<script src="../web/engine.js"></script>
+<script src="expected.js"></script>
+<script>
+const wrong = EXPECTED.filter(r => {
+  const now = CityLab.run(LAB.city, r.case);
+  return Object.keys(r.result).length !== Object.keys(now).length || Object.keys(now).some(k => now[k] !== r.result[k]);
+});
+document.getElementById("out").textContent = `${EXPECTED.length - wrong.length} of ${EXPECTED.length} cases are identical in Python and JavaScript.` +
+  (wrong.length ? " Different: " + JSON.stringify(wrong.map(r => r.case)) : "");
+</script>
+</html>
