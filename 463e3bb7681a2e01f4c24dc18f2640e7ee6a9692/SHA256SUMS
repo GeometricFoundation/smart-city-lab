@@ -1,0 +1,4 @@
+ca377f86b9e18b7b15aa0f0bea125c924328e9e446f1cbfb5d5593ae445b2902  ./expected.json
+529e147b9b9e2b5637240a505e2487b6270a7dbf54e3ce9bedffc131c2c744ba  ./outcomes/outcomes.example.json
+ce8e05f653880c2ea67b6a886c6a9d433bf5a792ae8172aaf70c15122a23fb1e  ./proposals/0001-honest-detector.json
+975138fce13b79758d02d4f33a577196eabf50c864a54d92b15df1a79af878f6  ./source.txt
