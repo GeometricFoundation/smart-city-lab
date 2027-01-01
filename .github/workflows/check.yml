@@ -1,0 +1,39 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover tests
+
+  two-simulators:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: node tests/compare.js
+
+  contributions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m citylab check
+
+  # Every checked version of main leaves its results in the branch "results".
+  archive:
+    if: github.event_name == 'push'
+    needs: [tests, two-simulators, contributions]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: archive
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash .github/archive.sh

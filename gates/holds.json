@@ -1,0 +1,20 @@
+[
+  {
+    "id": "H-001",
+    "blocks": "Any claim that a processor, or a protection, makes the street safer",
+    "why": "The signal program has not been written, and no fault campaign has been run with it",
+    "released_by": "A simulated outcomes file accepted by the check, and the rule from endings to effects written before the campaigns",
+    "working": "open to volunteers",
+    "closes": "Massimo Medesani",
+    "open": true
+  },
+  {
+    "id": "H-002",
+    "blocks": "Any claim about waits in a real city",
+    "why": "The traffic model has not been compared with published data",
+    "released_by": "Record EV-0002 verified by a person who did not write the model",
+    "working": "open to volunteers",
+    "closes": "Massimo Medesani",
+    "open": true
+  }
+]

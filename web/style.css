@@ -1,0 +1,69 @@
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --one: #257de0; --two: #f47230; --road: #e4e4e4; --good: #0aac23; --warn: #fbb315; --bad: #dc3c3d; --queue: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --one: #338ced; --two: #e76624; --road: #303030; --queue: #efefef;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 32px; }
+h1 { margin: 0; font-size: 2rem; line-height: 1.2; }
+h2 { margin: 0 0 12px; font-size: 1.25rem; }
+.lead { margin: 8px 0; font-size: 1.125rem; max-width: 54em; }
+.notice { margin: 0 0 20px; color: var(--ink2); max-width: 60em; }
+section { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 20px; margin: 0 0 20px; }
+section > ul, section > p { max-width: 60em; }
+a { color: var(--one); }
+form { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+label { display: flex; flex-direction: column; font-size: .875rem; color: var(--ink2); min-width: 0; }
+select, input[type=number], button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 7px 10px; max-width: 100%; }
+input[type=number] { width: 7em; }
+button { cursor: pointer; }
+button:hover { border-color: var(--ink2); }
+:focus-visible { outline: 2px solid var(--one); outline-offset: 2px; }
+.about { min-height: 3em; margin: 12px 0; }
+.scroll { overflow-x: auto; }
+#map { display: block; width: 100%; min-width: 820px; height: auto; }
+#map .node { cursor: pointer; }
+#map .node:focus { outline: none; }
+#map .node:focus-visible .ring { stroke: var(--one); stroke-width: 3; }
+#map .road { fill: var(--road); }
+#map text { fill: var(--ink2); font-size: 12px; text-anchor: middle; }
+#map .chosen text { fill: var(--ink); font-weight: 600; }
+#map .ring { fill: none; stroke: none; }
+#map .chosen .ring { stroke: var(--ink); stroke-width: 2; }
+#map .queue { fill: var(--queue); }
+#map .letter { font-size: 13px; font-weight: 700; fill: #0b0b0b; }
+#map .M { fill: #6aabf1; } #map .S, #map .W { fill: #84d08e; } #map .R { fill: #c9c9c9; } #map .F { fill: var(--warn); } #map .X { fill: #f08a8a; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; font-size: .875rem; color: var(--ink2); }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.lamp { width: 14px; height: 14px; border-radius: 3px; }
+.lamp.m { background: #6aabf1; } .lamp.s { background: #84d08e; } .lamp.r { background: #c9c9c9; } .lamp.f { background: var(--warn); } .lamp.x { background: #f08a8a; }
+.bar { width: 18px; height: 6px; background: var(--queue); }
+.line { width: 18px; height: 2px; } .line.one { background: var(--one); } .line.two { background: var(--two); }
+.player { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.player input { flex: 1; min-width: 0; }
+.player button { min-width: 5.5em; }
+output { font-variant-numeric: tabular-nums; min-width: 9.5em; }
+.verdict { font-size: 1.125rem; margin: 0 0 16px; }
+figure { margin: 0 0 20px; }
+figcaption { font-weight: 600; }
+#chart svg { display: block; width: 100%; height: auto; }
+#chart text { fill: var(--ink2); font-size: 12px; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { font-size: .875rem; color: var(--ink2); font-weight: 600; }
+td:nth-child(2), td:nth-child(3) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td:nth-child(4) { color: var(--ink2); }
+tr.changed td:nth-child(3) { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0 0; max-width: none; }
+#said { color: var(--ink2); font-size: .875rem; }
+#tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 10px; font-size: .875rem; z-index: 2; }
+@media (max-width: 640px) { label { flex: 1 1 45%; } .player { flex-wrap: wrap; } .player input { flex-basis: 100%; order: 3; } section { padding: 16px; } }

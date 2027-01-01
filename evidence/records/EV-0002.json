@@ -1,0 +1,13 @@
+{
+  "id": "EV-0002",
+  "topic": "Traffic model",
+  "claim": "The waits in the invented corridor are close to those of a real corridor with the same plan and demand.",
+  "evidence_class": "not_specified",
+  "source_owner": "nobody yet",
+  "received": "2027-01-01",
+  "confidence": 0.2,
+  "confidentiality": "public",
+  "status": "evidence_required",
+  "provenance_flag": true,
+  "next_step": "Compare the model with a published formula for delay at signals, then with an established open traffic simulator."
+}

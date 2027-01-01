@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this laboratory, please cite it. To use one proposal, cite its authors too."
+title: "Smart City Lab: an invented city for trying ideas and faults"
+type: software
+authors:
+  - family-names: Medesani
+    given-names: Massimo
+    orcid: "https://orcid.org/0009-0001-7729-2553"
+version: 0.1.0
+license: Apache-2.0
+references:
+  - type: report
+    title: "Systems Architecture and Evidence-Based Methodology for Smart Cities: Student Compendium"
+    authors:
+      - family-names: Medesani
+        given-names: Massimo
+    doi: 10.5281/zenodo.25684031

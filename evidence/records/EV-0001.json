@@ -1,0 +1,14 @@
+{
+  "id": "EV-0001",
+  "topic": "Two simulators",
+  "claim": "The Python and JavaScript simulators give identical results on the 37 cases in tests/expected.json.",
+  "evidence_class": "documented",
+  "source_owner": "Massimo Medesani",
+  "received": "2027-01-01",
+  "confidence": 0.95,
+  "confidentiality": "public",
+  "status": "partial",
+  "provenance_flag": false,
+  "where": "tests/expected.json, tests/compare.html",
+  "next_step": "Somebody else repeats the comparison on another computer. Agreement between the two does not show that the model is right."
+}

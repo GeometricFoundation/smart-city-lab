@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart City Lab</title>
+<meta name="description" content="Break one traffic controller in an invented city and see what happens on the street.">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<header>
+  <h1>Smart City Lab</h1>
+  <p class="lead">Break one traffic controller in an invented city. See what happens on the street, and which numbers hide it.</p>
+  <p class="notice"><b>Simulated.</b> The city is invented and the faults are imposed by hand. Nothing here was measured on a real street or a real controller.</p>
+</header>
+
+<main>
+  <section aria-labelledby="lab">
+    <h2 id="lab">Try a fault</h2>
+    <form id="controls">
+      <label>Fault <select id="effect"></select></label>
+      <label>Intersection <select id="node"></select></label>
+      <label>Time of day <select id="scenario"></select></label>
+      <label>It lasts <select id="length">
+        <option value="300">5 minutes</option><option value="900">15 minutes</option><option value="1800">30 minutes</option>
+      </select></label>
+      <label>Demand number <input id="seed" type="number" min="1" max="9999" step="1" value="1"></label>
+    </form>
+    <p id="about" class="about"></p>
+
+    <div class="scroll" tabindex="0" role="group" aria-label="Map of the corridor">
+      <svg id="map" viewBox="0 0 1080 250" role="img" aria-label="Twelve intersections on Market Street. Choose one to break it."></svg>
+    </div>
+    <p class="legend">
+      <span><i class="lamp m"></i>avenue has green</span>
+      <span><i class="lamp s"></i>side street has green</span>
+      <span><i class="lamp r"></i>all red</span>
+      <span><i class="lamp f"></i>flashing</span>
+      <span><i class="lamp x"></i>both have green</span>
+      <span><i class="bar"></i>vehicles waiting</span>
+    </p>
+    <div class="player">
+      <button id="play" type="button">Play</button>
+      <input id="time" type="range" min="0" step="5" aria-label="Time">
+      <output id="clock"></output>
+    </div>
+  </section>
+
+  <section aria-labelledby="result">
+    <h2 id="result">What changed</h2>
+    <p id="verdict" class="verdict" aria-live="polite"></p>
+    <figure>
+      <figcaption>Vehicles and pedestrians waiting at all twelve intersections, mean over one cycle of the lights</figcaption>
+      <p class="legend"><span><i class="line one"></i>with the fault</span><span><i class="line two"></i>same demand, no fault</span></p>
+      <div id="chart"></div>
+    </figure>
+    <div class="scroll"><table id="table">
+      <thead><tr><th>Measure</th><th>No fault</th><th>With the fault</th><th>What it can hide</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="actions">
+      <button id="repeat" type="button">Repeat with 10 different demands</button>
+      <button id="link" type="button">Copy a link to this experiment</button>
+      <button id="proposal" type="button">Copy it as a proposal</button>
+      <span id="said" role="status"></span>
+    </p>
+    <p id="range"></p>
+  </section>
+
+  <section aria-labelledby="part">
+    <h2 id="part">Take part</h2>
+    <p>You do not need to write programs. A good question is a contribution.</p>
+    <ul>
+      <li><b>Ask a question</b> about something that the page shows or hides.</li>
+      <li><b>Propose an idea</b>: find an experiment above, copy it as a proposal and say what would prove you wrong.</li>
+      <li><b>Describe a fault</b> that we have not thought of.</li>
+      <li><b>Repeat</b> the experiment of somebody else, and say if you find the same.</li>
+    </ul>
+    <p>The rules are in <a href="https://github.com/GeometricFoundation/smart-city-lab/blob/main/CONTRIBUTING.md">How to take part</a>, and there is a list of <a href="https://github.com/GeometricFoundation/smart-city-lab/blob/main/docs/open-questions.md">open questions</a>. To begin, <a href="https://github.com/GeometricFoundation/smart-city-lab/issues/new/choose">open an issue</a>.</p>
+  </section>
+
+  <section aria-labelledby="limits">
+    <h2 id="limits">What this page cannot tell you</h2>
+    <ul>
+      <li>How often a fault happens. It shows only what follows when one does.</li>
+      <li>How a real city would react: drivers here do not change route, turn or take risks.</li>
+      <li>Whether a processor protects the street. That needs the signal program to run on the simulated processor, which has not been done yet.</li>
+    </ul>
+  </section>
+</main>
+<div id="tip" hidden></div>
+<script src="web/data.js"></script>
+<script src="web/engine.js"></script>
+<script src="web/app.js"></script>
+</body>
+</html>
