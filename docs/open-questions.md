@@ -11,4 +11,4 @@ Nobody here has the answer yet. Take one, change it, or add yours.
 7. **The price of protection.** Protecting a processor costs area and time. At which intersection, if any, is it worth it, and who decides?
 8. **Explaining a No-Go.** An idea was tested and rejected. How do you tell the city in one page?
 
-Questions 5 and 7 need the signal program on the simulated processor: see [`faults/`](../faults/README.md).
+Questions 5 and 7 need more campaigns of the signal program on the simulated processor: see [`faults/`](../faults/README.md).
