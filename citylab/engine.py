@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CITY = json.loads((ROOT / "city" / "city.json").read_text(encoding="utf-8"))
 EFFECTS = ("none", "local_plan", "comm_loss", "late_clock", "false_zero", "flagged_silence",
-           "flash", "stuck_main", "stuck_side", "conflict", "conflict_caught")
+           "flash", "stuck_main", "stuck_side", "conflict", "conflict_caught",
+           "brief", "conflict_once", "stuck_red", "short_clearance", "wrong_plan", "restart")
 M32 = 0xFFFFFFFF
 EAST, WEST, SIDE = 0, 1, 2
 
@@ -59,6 +60,10 @@ def run(scenario="morning", effect="none", node=6, start=1800, length=900, seed=
             return "none", False
         else:
             kind = effect
+        if kind in ("brief", "conflict_once"):                     # one second only
+            return ("none" if t != start else "conflict" if kind == "conflict_once" else "stuck_red"), False
+        if kind == "restart":
+            return ("stuck_red" if start <= t < start + city["restart_seconds"] else "none"), False
         detector = kind in ("false_zero", "flagged_silence")
         if start <= t < end:
             if kind == "conflict":
@@ -73,7 +78,7 @@ def run(scenario="morning", effect="none", node=6, start=1800, length=900, seed=
         kind, all_red = effect_at(i, t)
         if all_red:
             return "R"
-        fixed = {"flash": "F", "stuck_main": "M", "stuck_side": "S", "conflict": "X"}.get(kind)
+        fixed = {"flash": "F", "stuck_main": "M", "stuck_side": "S", "stuck_red": "R", "conflict": "X"}.get(kind)
         if fixed:
             return fixed
         shift = nodes[i]["offset"]
@@ -84,14 +89,14 @@ def run(scenario="morning", effect="none", node=6, start=1800, length=900, seed=
         c = (t + cycle - shift % cycle) % cycle
         if c < green:
             skip[i] = False
-            return "M"
+            return "R" if kind == "wrong_plan" and c >= green - city["lost_green_seconds"] else "M"
         if c == green:
             count = 0 if kind == "false_zero" else len(queues[i][SIDE])
             always = kind in ("local_plan", "flagged_silence")
             skip[i] = not always and count == 0 and not peds[i]
         if skip[i]:
             return "M"
-        if c < side_from or c >= side_from + city["side_green"]:
+        if c < side_from or (c >= side_from + city["side_green"] and kind != "short_clearance"):
             return "R"
         return "W" if c < side_from + city["walk"] else "S"
 
