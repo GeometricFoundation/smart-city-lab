@@ -1,0 +1,16 @@
+{
+  "format": "smart-city-outcomes/1",
+  "kind": "example",
+  "note": "INVENTED counts, one run for each effect. They only show the format and say nothing about any processor.",
+  "program": "signal",
+  "source": {"repository": "", "commit": "", "sha256": "", "command": ""},
+  "campaigns": [
+    {
+      "protection": "example",
+      "fault": "example",
+      "seed": 0,
+      "runs": 5,
+      "effects": {"none": 1, "local_plan": 1, "flash": 1, "stuck_main": 1, "conflict_caught": 1}
+    }
+  ]
+}
