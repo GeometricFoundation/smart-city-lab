@@ -1,0 +1,37 @@
+{
+  "note": "An invented corridor. It describes no real street, city, supplier or product.",
+  "link_seconds": 45,
+  "link_capacity": 40,
+  "cycle": 90,
+  "main_green": 50,
+  "clearance": 5,
+  "side_green": 30,
+  "walk": 15,
+  "headway": 2,
+  "flash_headway": 6,
+  "flash_ped_wait": 10,
+  "local_offset_error": 30,
+  "late_clock_seconds": 20,
+  "duration": 5400,
+  "warmup": 900,
+  "nodes": [
+    {"name": "Mill Street", "system": "A", "offset": 0, "ped_factor": 1},
+    {"name": "Station Square", "system": "A", "offset": 45, "ped_factor": 3},
+    {"name": "Garden Street", "system": "A", "offset": 0, "ped_factor": 1},
+    {"name": "Bridge Street", "system": "A", "offset": 45, "ped_factor": 1},
+    {"name": "Library Street", "system": "A", "offset": 0, "ped_factor": 2},
+    {"name": "Tower Street", "system": "A", "offset": 45, "ped_factor": 1},
+    {"name": "School Street", "system": "B", "offset": 0, "ped_factor": 8},
+    {"name": "Harbour Street", "system": "B", "offset": 45, "ped_factor": 1},
+    {"name": "Clinic Street", "system": "B", "offset": 0, "ped_factor": 2},
+    {"name": "Park Street", "system": "B", "offset": 45, "ped_factor": 1},
+    {"name": "Forge Street", "system": "B", "offset": 0, "ped_factor": 1},
+    {"name": "Hill Street", "system": "B", "offset": 45, "ped_factor": 1}
+  ],
+  "main_street": "Market Street",
+  "scenarios": {
+    "morning": {"title": "Morning peak", "east": 720, "west": 540, "side": 270, "ped": 30},
+    "midday": {"title": "Midday", "east": 480, "west": 480, "side": 200, "ped": 30},
+    "quiet": {"title": "Quiet evening", "east": 240, "west": 240, "side": 90, "ped": 12}
+  }
+}
