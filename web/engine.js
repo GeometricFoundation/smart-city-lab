@@ -3,7 +3,8 @@
 (function (root) {
   "use strict";
   const EFFECTS = ["none", "local_plan", "comm_loss", "late_clock", "false_zero", "flagged_silence",
-    "flash", "stuck_main", "stuck_side", "conflict", "conflict_caught"];
+    "flash", "stuck_main", "stuck_side", "conflict", "conflict_caught",
+    "brief", "conflict_once", "stuck_red", "short_clearance", "wrong_plan", "restart"];
   const EAST = 0, WEST = 1, SIDE = 2;
 
   function noise(seed, stream, t) {
@@ -49,6 +50,10 @@
         if (nodes[i].system !== nodes[o.node].system) return ["none", false];
         kind = "local_plan";
       } else if (i !== o.node) return ["none", false];
+      if (kind === "brief" || kind === "conflict_once") {             // one second only
+        return [t !== o.start ? "none" : kind === "conflict_once" ? "conflict" : "stuck_red", false];
+      }
+      if (kind === "restart") return [o.start <= t && t < o.start + city.restart_seconds ? "stuck_red" : "none", false];
       const detector = kind === "false_zero" || kind === "flagged_silence";
       if (o.start <= t && t < end) {
         if (kind === "conflict") return [kind, false];
@@ -58,7 +63,7 @@
       return ["none", !detector && end <= t && t < end + clear];
     }
 
-    const FIXED = { flash: "F", stuck_main: "M", stuck_side: "S", conflict: "X" };
+    const FIXED = { flash: "F", stuck_main: "M", stuck_side: "S", stuck_red: "R", conflict: "X" };
     function lights(i, t) {
       const [kind, allRed] = effectAt(i, t);
       if (allRed) return "R";
@@ -67,14 +72,17 @@
       if (kind === "local_plan") shift += city.local_offset_error;
       else if (kind === "late_clock") shift += city.late_clock_seconds;
       const c = (t + cycle - shift % cycle) % cycle;
-      if (c < green) { skip[i] = false; return "M"; }
+      if (c < green) {
+        skip[i] = false;
+        return kind === "wrong_plan" && c >= green - city.lost_green_seconds ? "R" : "M";
+      }
       if (c === green) {
         const count = kind === "false_zero" ? 0 : queues[i][SIDE].size;
         const always = kind === "local_plan" || kind === "flagged_silence";
         skip[i] = !always && count === 0 && peds[i].size === 0;
       }
       if (skip[i]) return "M";
-      if (c < sideFrom || c >= sideFrom + city.side_green) return "R";
+      if (c < sideFrom || (c >= sideFrom + city.side_green && kind !== "short_clearance")) return "R";
       return c < sideFrom + city.walk ? "W" : "S";
     }
 

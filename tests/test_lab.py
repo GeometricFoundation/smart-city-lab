@@ -25,7 +25,8 @@ class Engine(unittest.TestCase):
 
     def test_lights_are_safe_unless_the_fault_is_a_conflict(self):
         """After a green, the other street waits for the clearance time, also when a fault begins or ends."""
-        for effect in ("none", "local_plan", "comm_loss", "late_clock", "stuck_main", "stuck_side", "false_zero"):
+        for effect in ("none", "local_plan", "comm_loss", "late_clock", "stuck_main", "stuck_side", "false_zero",
+                       "stuck_red", "wrong_plan", "brief", "restart"):
             states = []
             run(effect=effect, node=3, start=1813, length=777, seed=2, observer=lambda t, s, q: states.append(s))
             for i in range(len(CITY["nodes"])):
@@ -61,6 +62,19 @@ class Engine(unittest.TestCase):
         self.assertEqual(run(effect="conflict")["conflict_seconds"], 900)
         self.assertEqual(run(effect="conflict_caught")["conflict_seconds"], 1)
 
+    def test_effects_of_the_signal_program(self):
+        """Faults that begin and end at the same point of the cycle, at an intersection with offset 0."""
+        def lamps(effect, t):
+            seen = []
+            run(effect=effect, node=6, start=1800, length=900, observer=lambda now, s, q: seen.append(s[6]))
+            return "".join(seen[t:t + 90])
+        self.assertEqual(lamps("brief", 1800)[:3], "RMM")
+        self.assertEqual(lamps("conflict_once", 1800)[:3], "XMM")
+        self.assertEqual(lamps("restart", 1800)[:8], "RRRRRRMM")
+        self.assertEqual(lamps("stuck_red", 1890), "R" * 90)
+        self.assertEqual(lamps("wrong_plan", 1890), "M" * 34 + "R" * 21 + "W" * 15 + "S" * 15 + "R" * 5)
+        self.assertEqual(lamps("short_clearance", 1890), "M" * 50 + "R" * 5 + "W" * 15 + "S" * 20)
+
     def test_bad_input_is_refused(self):
         for bad in (dict(effect="x"), dict(node=12), dict(node=-1), dict(start=-1)):
             with self.assertRaises(ValueError):
@@ -79,6 +93,8 @@ class Contributions(unittest.TestCase):
         fake = copy.deepcopy(self.outcomes)
         fake["kind"] = "simulated"                       # no commit, no digest: refused
         self.assertEqual(len(bridge.problems(fake)), 3)
+        fake["kind"] = "draft"                           # no digest and no command: refused
+        self.assertEqual(len(bridge.problems(fake)), 1)
 
     def test_mean_per_fault(self):
         data = copy.deepcopy(self.outcomes)

@@ -49,7 +49,7 @@ python -m unittest discover tests                      test the simulator
 
 In [fpga-fi-docker](https://github.com/GeometricFoundation/fpga-fi-docker) we put faults in a simulated RISC-V processor and count what happens to its programs. Here we ask the next question: **what would the same fault do to people at a crossing?**
 
-The link is half built. The file format and the street side work. The signal program that must run on the simulated processor **has not been written yet**, so this laboratory has no result about any processor. The plan is in [`faults/`](faults/README.md).
+The link works. A [signal program](https://github.com/GeometricFoundation/fpga-fi-docker/tree/main/signal) runs on a simulated processor, and the endings of its first 24,000 faults are in `faults/outcomes.signal.json`. Anybody can repeat them, but nobody outside the project has done it yet, so this laboratory makes no claim about the safety of any processor. The plan is in [`faults/`](faults/README.md).
 
 ## State
 
@@ -57,7 +57,7 @@ The link is half built. The file format and the street side work. The signal pro
 |---|---|
 | Invented city, page, two simulators | working, tested against each other |
 | Rules, records, gates, proposals | ready, one worked example |
-| Signal program on the simulated processor | to be done |
+| Signal program on the simulated processor | first campaigns public, waiting for somebody else to repeat them |
 | Comparison of the traffic model with published data | to be done |
 
 ## Licence and citation

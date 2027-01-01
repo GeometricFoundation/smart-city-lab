@@ -18,10 +18,12 @@ def problems(data):
     if data.get("format") != FORMAT:
         bad.append("format must be " + FORMAT)
     kind = data.get("kind")
-    if kind not in ("example", "simulated"):
-        bad.append("kind must be 'example' or 'simulated'")
+    source = data.get("source", {})
+    if kind not in ("example", "draft", "simulated"):
+        bad.append("kind must be 'example', 'draft' or 'simulated'")
+    if kind == "draft" and not (source.get("command") and re.fullmatch(r"[0-9a-f]{64}", source.get("sha256", ""))):
+        bad.append("a draft needs the command and the SHA-256 of the raw results")
     if kind == "simulated":
-        source = data.get("source", {})
         if not re.fullmatch(r"[0-9a-f]{40}", source.get("commit", "")):
             bad.append("simulated outcomes need the full commit of the simulator")
         if not re.fullmatch(r"[0-9a-f]{64}", source.get("sha256", "")):
@@ -66,6 +68,8 @@ def show(path, **where):
     rows = street(data, **where)
     if data["kind"] == "example":
         print("EXAMPLE FILE: invented counts, not a result.\n")
+    if data["kind"] == "draft":
+        print("DRAFT: simulated, but the simulator is not public yet. Nobody else can repeat it.\n")
     print("Mean change per fault at", CITY["nodes"][where.get("node", 6)]["name"])
     for r in rows:
         print(f"\n{r['protection']} / {r['fault']} ({r['runs']} runs)")

@@ -14,6 +14,8 @@ var LAB = {
   "flash_ped_wait": 10,
   "local_offset_error": 30,
   "late_clock_seconds": 20,
+  "lost_green_seconds": 16,
+  "restart_seconds": 6,
   "duration": 5400,
   "warmup": 900,
   "nodes": [
@@ -203,6 +205,54 @@ var LAB = {
    "street": "One second of danger, then flashing lights.",
    "layer": "physical",
    "question": "Who checks the monitor?"
+  },
+  {
+   "id": "brief",
+   "title": "One wrong second",
+   "controller": "The lamps are wrong for a second, then the plan goes on.",
+   "street": "One second of red for everybody; almost nobody notices.",
+   "layer": "physical",
+   "question": "Is a fault that heals itself ever reported?"
+  },
+  {
+   "id": "conflict_once",
+   "title": "Conflicting greens for one second",
+   "controller": "A wrong output reaches the lamps and is corrected one second later.",
+   "street": "Both streets have green for a second.",
+   "layer": "physical",
+   "question": "How long must a danger last to be counted?"
+  },
+  {
+   "id": "stuck_red",
+   "title": "Stuck on red",
+   "controller": "The program still runs, but always asks for red.",
+   "street": "Nobody has green, on either street.",
+   "layer": "application",
+   "question": "Who notices a controller that is alive and wrong?"
+  },
+  {
+   "id": "short_clearance",
+   "title": "No red between the greens",
+   "controller": "A time of the plan is wrong: the side green lasts until the avenue green.",
+   "street": "The last vehicle and the last pedestrian have no time to clear. The delays do not show it.",
+   "layer": "application",
+   "question": "Who checks the time between two greens?"
+  },
+  {
+   "id": "wrong_plan",
+   "title": "Plan with a wrong time",
+   "controller": "A time of the plan is wrong: the avenue green ends 16 seconds early, with red in its place.",
+   "street": "The avenue loses a third of its green in every cycle.",
+   "layer": "application",
+   "question": "Who would compare the plan that runs with the plan that was approved?"
+  },
+  {
+   "id": "restart",
+   "title": "Restart after an alert",
+   "controller": "Two processors disagree: a separate circuit forces red, loads the program again and restarts it.",
+   "street": "Six seconds of red for everybody, then the plan goes on.",
+   "layer": "physical",
+   "question": "How many restarts in a day should call a technician?"
   }
  ]
 };
