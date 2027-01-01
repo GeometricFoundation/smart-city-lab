@@ -2,7 +2,7 @@
 
 **An invented city where ideas, and faults, can be tried before anyone touches a real street.**
 
-Open [`index.html`](index.html), choose an intersection and break its traffic controller. The page shows what happens to drivers and pedestrians, beside the same demand without the fault, and what each number can hide.
+**[Open the laboratory](https://geometricfoundation.github.io/smart-city-lab/)**, choose an intersection and break its traffic controller. The page shows what happens to drivers and pedestrians, beside the same demand without the fault, and what each number can hide.
 
 > **Simulated only.** The city is invented. The faults are imposed by hand. Nothing here was measured on a real street or a real controller, and nothing here may be used to control one.
 
