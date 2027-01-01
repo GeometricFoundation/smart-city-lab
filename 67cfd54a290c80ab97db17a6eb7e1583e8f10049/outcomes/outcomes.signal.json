@@ -1,0 +1,38 @@
+{
+  "format": "smart-city-outcomes/1",
+  "kind": "simulated",
+  "note": "Simulated, never measured on a chip. The same faults are used for every protection, so their runs are not independent. SHA-256 of the 16 raw files of signal/results/raw.zip, joined in the order run-2027, run-2028, restart-2027, restart-2028 and, in each, main-waiting, main-working, shadow-waiting, shadow-working.",
+  "program": "signal",
+  "source": {
+    "repository": "https://github.com/GeometricFoundation/fpga-fi-docker",
+    "commit": "d3fa39bbf29f72fd0cecd79773afd99b9d3c0349",
+    "sha256": "aad6511b5f7bb326ca514f2495adcdf28e77915656f5d65df0a33be5f88b3725",
+    "command": "python3 signal/run.py campaign run|restart 2027|2028"
+  },
+  "campaigns": [
+    {"protection": "nothing", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"none": 2525, "local_plan": 49, "flash": 266, "stuck_main": 40, "stuck_red": 28, "brief": 19, "short_clearance": 51, "wrong_plan": 18, "stuck_side": 3, "late_clock": 1}},
+    {"protection": "monitor and watchdog", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"none": 2525, "local_plan": 49, "flash": 275, "stuck_main": 35, "stuck_red": 27, "brief": 19, "short_clearance": 51, "wrong_plan": 18, "late_clock": 1}},
+    {"protection": "lockstep, faults in the main processor", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"none": 2138, "flash": 862}},
+    {"protection": "lockstep, faults in the second processor", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"flash": 1849, "none": 1151}},
+    {"protection": "nothing", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"stuck_red": 30, "none": 2407, "stuck_side": 2, "flash": 296, "wrong_plan": 21, "local_plan": 56, "brief": 92, "short_clearance": 53, "stuck_main": 42, "conflict": 1}},
+    {"protection": "monitor and watchdog", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"stuck_red": 29, "none": 2407, "flash": 306, "wrong_plan": 21, "local_plan": 56, "brief": 92, "short_clearance": 53, "stuck_main": 35, "conflict_caught": 1}},
+    {"protection": "lockstep, faults in the main processor", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"flash": 1003, "none": 1997}},
+    {"protection": "lockstep, faults in the second processor", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"flash": 1907, "none": 1093}},
+    {"protection": "nothing", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"none": 2547, "flash": 237, "wrong_plan": 15, "stuck_red": 40, "brief": 21, "local_plan": 53, "short_clearance": 46, "stuck_main": 40, "stuck_side": 1}},
+    {"protection": "monitor and watchdog", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"none": 2547, "flash": 244, "wrong_plan": 15, "stuck_red": 39, "brief": 21, "local_plan": 53, "short_clearance": 46, "stuck_main": 35}},
+    {"protection": "lockstep, faults in the main processor", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"none": 2146, "flash": 854}},
+    {"protection": "lockstep, faults in the second processor", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"flash": 1848, "none": 1152}},
+    {"protection": "nothing", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"none": 2433, "flash": 300, "brief": 80, "stuck_red": 26, "stuck_main": 51, "local_plan": 39, "short_clearance": 53, "wrong_plan": 16, "stuck_side": 2}},
+    {"protection": "monitor and watchdog", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"none": 2433, "flash": 308, "brief": 80, "stuck_main": 46, "local_plan": 39, "short_clearance": 53, "stuck_red": 25, "wrong_plan": 16}},
+    {"protection": "lockstep, faults in the main processor", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"none": 1989, "flash": 1011}},
+    {"protection": "lockstep, faults in the second processor", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"flash": 1907, "none": 1093}},
+    {"protection": "lockstep with restart, faults in the main processor", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"none": 2138, "restart": 862}},
+    {"protection": "lockstep with restart, faults in the second processor", "fault": "one register bit, program waiting", "seed": 2027, "runs": 3000, "effects": {"restart": 1849, "none": 1151}},
+    {"protection": "lockstep with restart, faults in the main processor", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"restart": 1003, "none": 1997}},
+    {"protection": "lockstep with restart, faults in the second processor", "fault": "one register bit, program working", "seed": 2027, "runs": 3000, "effects": {"restart": 1907, "none": 1093}},
+    {"protection": "lockstep with restart, faults in the main processor", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"none": 2146, "restart": 854}},
+    {"protection": "lockstep with restart, faults in the second processor", "fault": "one register bit, program waiting", "seed": 2028, "runs": 3000, "effects": {"restart": 1848, "none": 1152}},
+    {"protection": "lockstep with restart, faults in the main processor", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"none": 1989, "restart": 1011}},
+    {"protection": "lockstep with restart, faults in the second processor", "fault": "one register bit, program working", "seed": 2028, "runs": 3000, "effects": {"restart": 1907, "none": 1093}}
+  ]
+}

@@ -1,0 +1,5 @@
+139a8fb5c9e2ef72d17e35849386f1308db5b55158a05225bb54793872873bc5  ./expected.json
+529e147b9b9e2b5637240a505e2487b6270a7dbf54e3ce9bedffc131c2c744ba  ./outcomes/outcomes.example.json
+428a1f96d07d8fc67e9cc726ae282854727f09198ee08a2c7e3fc3a0785eb383  ./outcomes/outcomes.signal.json
+ce8e05f653880c2ea67b6a886c6a9d433bf5a792ae8172aaf70c15122a23fb1e  ./proposals/0001-honest-detector.json
+2c916f766c10f377266e7fd829908a98a7dab95c7009d5da59e3398340a75ccd  ./source.txt

@@ -1,0 +1,70 @@
+{
+  "id": "0001",
+  "title": "A detector that says it does not know",
+  "authors": [
+    "Massimo Medesani"
+  ],
+  "question": "What does a side street gain if a broken detector is marked as 'no information' and not read as zero?",
+  "claim": "With the detector marked, people on the side streets wait less in total, and the avenue pays less than they gain.",
+  "could_fail_if": "Over the ten seeds, the extra wait on the avenue is larger than the wait saved on the side streets.",
+  "layer": "data",
+  "status": "partial",
+  "experiment": {
+    "scenario": "midday",
+    "node": 3,
+    "start": 1800,
+    "length": 1800,
+    "reference": "false_zero",
+    "compared": "flagged_silence",
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "result": {
+    "reference": {
+      "main_delay": 155217,
+      "side_delay": 808208,
+      "ped_delay": 278389,
+      "main_served": 145662,
+      "side_served": 29989,
+      "ped_served": 8644,
+      "stops": 29798,
+      "longest_side_wait": 759,
+      "longest_ped_wait": 94,
+      "blocked_seconds": 0,
+      "conflict_seconds": 0,
+      "released_in_conflict": 0,
+      "unprotected_crossings": 0,
+      "trips": 12141,
+      "trip_seconds": 6164923,
+      "left_waiting": 207
+    },
+    "compared": {
+      "main_delay": 155217,
+      "side_delay": 705328,
+      "ped_delay": 276722,
+      "main_served": 145662,
+      "side_served": 29989,
+      "ped_served": 8644,
+      "stops": 29597,
+      "longest_side_wait": 94,
+      "longest_ped_wait": 94,
+      "blocked_seconds": 0,
+      "conflict_seconds": 0,
+      "released_in_conflict": 0,
+      "unprotected_crossings": 0,
+      "trips": 12141,
+      "trip_seconds": 6164923,
+      "left_waiting": 207
+    }
+  }
+}
