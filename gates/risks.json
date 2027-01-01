@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R-001",
+    "event": "Somebody quotes an example as if it were a result",
+    "likelihood": "high",
+    "severity": "medium",
+    "mitigation": "Examples are marked in the files and by the commands; the page says 'Simulated' at the top",
+    "owner": "Massimo Medesani"
+  },
+  {
+    "id": "R-002",
+    "event": "A contribution contains data about a real place or person",
+    "likelihood": "medium",
+    "severity": "high",
+    "mitigation": "Rule 5 of the contribution guide, reading by a person before every merge, and a private list of names used in the check",
+    "owner": "Massimo Medesani"
+  },
+  {
+    "id": "R-003",
+    "event": "The two simulators drift apart",
+    "likelihood": "medium",
+    "severity": "medium",
+    "mitigation": "Both are compared with the same file at every change",
+    "owner": "Massimo Medesani"
+  }
+]
