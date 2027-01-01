@@ -1,0 +1,22 @@
+name: Ask a question
+description: About something that the page shows, or hides
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What made you think of it?
+      description: If it came from the page, paste the link to the experiment.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before sending
+      options:
+        - label: I name no real street, city, institution, supplier or person.
+          required: true

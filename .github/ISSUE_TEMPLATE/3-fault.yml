@@ -1,0 +1,28 @@
+name: Describe a fault
+description: Something that can go wrong and is not in the list
+labels: [fault]
+body:
+  - type: textarea
+    id: controller
+    attributes:
+      label: What goes wrong in the controller, the detector or the link?
+      description: Describe a kind of fault. Do not report a weakness of a real system here.
+    validations:
+      required: true
+  - type: textarea
+    id: street
+    attributes:
+      label: What would people see on the street?
+    validations:
+      required: true
+  - type: textarea
+    id: notice
+    attributes:
+      label: Who would notice, and how?
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before sending
+      options:
+        - label: I name no real street, city, institution, supplier or person.
+          required: true

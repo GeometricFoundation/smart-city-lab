@@ -1,0 +1,46 @@
+name: Propose an idea
+description: Something to test in the invented city
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea, in plain words
+    validations:
+      required: true
+  - type: input
+    id: claim
+    attributes:
+      label: The claim, in one sentence that could be false
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What would prove you wrong?
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer?
+      options: [physical, business, application, data, infrastructure, decision flow, I am not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: who
+    attributes:
+      label: Who gains, and who might pay?
+  - type: textarea
+    id: experiment
+    attributes:
+      label: The experiment, if you have one
+      description: On the page, press "Copy it as a proposal" and paste it here.
+      render: json
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Before sending
+      options:
+        - label: I name no real street, city, institution, supplier or person, and what I share is mine to give.
+          required: true
